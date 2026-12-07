@@ -4,11 +4,12 @@ import numpy as np
 search_frac = 0.6
 min_area_frac = 0.02
 tail_min_frac = 0.15
+tail_angle = 35
 purple_scale = 0.85
 n_bins = 72
 kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15,15))
-open_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45,45))
-tail_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7,7))
+open_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (55,55))
+tail_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (27,27))
 
 PURPLE = (200,0,200)
 LIGHT_BLUE = (255, 200, 100)
@@ -60,6 +61,12 @@ def split_pin_mark(pin):
     purple &= pin
 
     light_blue = cv2.subtract(pin, purple)
+    drag_ang = (np.argmax(extent) + 0.5) / n_bins * 2 * np.pi - np.pi
+    h, w = pin.shape
+    yy, xx = np.mgrid[:h, :w]
+    pixel_ang = np.arctan2(yy - center[1], xx - center[0])          
+    diff = np.abs((pixel_ang - drag_ang + np.pi) % (2 * np.pi) - np.pi) 
+    light_blue[diff > np.radians(tail_angle)] = 0
     light_blue = cv2.morphologyEx(light_blue, cv2.MORPH_OPEN, tail_kernel)
     n, labels, stats, _ = cv2.connectedComponentsWithStats(light_blue)
     if n > 1:

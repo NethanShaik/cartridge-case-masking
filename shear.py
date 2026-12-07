@@ -8,7 +8,7 @@ scale = 0.5
 sigma = 4
 coh_thresh = 0.45
 band_frac = 0.45
-min_area_frac = 0.01
+min_area_frac = 0.005
 min_piece_frac = 0.002 
 GREEN = (0, 200, 0)
 
