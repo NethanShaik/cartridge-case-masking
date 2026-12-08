@@ -1,6 +1,10 @@
 # Cartridge Case Masking
 Computer Vision Pipeline that masks breech-face impression, aperture shear, firing pin shear, firing pin impression and drag.
 
+![NBIDE R BF 011](output/NBIDE%20R%20BF%20011.png)
+
+*Left: original. Right: breech-face impression (red), aperture shear (green), firing pin shear (purple), firing pin impression (light blue) and firing pin drag (blue arrow). All results are in the [`output/`](output/) folder.*
+
 # Dataset
 All Images are selected from the NIST Ballistics Toolmark Research Database (NBTRD), an open-access research database of bullet and cartridge case toolmark data.
 
@@ -11,7 +15,7 @@ The images are 2D reflectance microscope photos (2592 × 1944 px), centred on th
 | `NBIDE R BF`, `NBIDE S BF` | NBIDE | Ruger 9mm |
 | `CWRBF` | Cary Persistence | Ruger P89, 9mm |
 | `TWRBF` | Weller (2012) P95 | Ruger P95DC, 9mm |
-| `Lightstone SW ` | Lightstone (2010) S&W Sigma | Smith & Wesson 40VE (Sigma), .40 S&W (listed by NIST as 40/10 mm)|
+| `Lightstone SW` | Lightstone (2010) S&W Sigma | Smith & Wesson 40VE (Sigma), .40 S&W (listed by NIST as 40/10 mm) used to test a different calibre without retuning|
 
 Source: https://tsapps.nist.gov/NRBTD/
 
