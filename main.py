@@ -6,6 +6,8 @@ from mask import find_drag, find_pin_mark, split_pin_mark, PURPLE, LIGHT_BLUE, A
 from shear import  find_aperture_shear, GREEN
 from breech_face import breech_face_mask
 
+#Runs the the pipeline on every image in the dataast and saves side by side results to output directory
+
 data = Path("dataset")
 output = Path("output")
 output.mkdir(parents=True, exist_ok=True)
@@ -13,15 +15,16 @@ output.mkdir(parents=True, exist_ok=True)
 RED = (0, 0, 255)
 alpha = 0.5
 
+#Applies masks in the order and return orginal vs masked side by side
 def draw_final(gray, red, green, purple, light_blue, center, tip):
     before = cv2.cvtColor(gray, cv2.COLOR_GRAY2BGR)
     overlay = before.copy()
-    overlay[red > 0] = RED
-    overlay[green > 0] = GREEN
-    overlay[purple > 0] = PURPLE
-    overlay[light_blue > 0] = LIGHT_BLUE
+    overlay[red > 0] = RED                                                  # 1. breech-face impression
+    overlay[green > 0] = GREEN                                              # 2. aperture sheer
+    overlay[purple > 0] = PURPLE                                            # 3. firing pin sheer
+    overlay[light_blue > 0] = LIGHT_BLUE                                    # 4. firing pin impression
     after = cv2.addWeighted(before, 1 - alpha, overlay, alpha, 0)
-    if tip:
+    if tip:                                                                 # 5. firing pin frag
         cv2.circle(after, center, 15, ARROW_BLUE, 4)
         cv2.arrowedLine(after, center, tip, ARROW_BLUE, 8, tipLength=0.1)
     return np.hstack([before, after])
