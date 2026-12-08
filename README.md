@@ -89,7 +89,7 @@ The **structure tensor** looks at the brightness gradients (the direction in whi
 
 λ1 + λ2 gives the overall texture strength used to ignore flat areas.
 
-**`find_aperture_shear(...)`**: the green mask
+**`find_aperture_shear(gray, cx, cy, r, pin, center, tip))`**: the green mask
 
 1. Search band: the firing pin mark is grown outwards (dilation) and the mark itself removed, giving a ring around the pit, inside the primer. Aperture shear forms at the edge of the firing pin hole, which surrounds the firing pin mark.
 
@@ -104,11 +104,11 @@ centre. Drag and aperture shear are caused by the same movement of the firearm, 
 
 ### 4. Breech-face impression (`breech_face.py`)
 
-**`breech_face_mask(...)`**: the breech-face impression (red) is the primer face (95% of the radius, skipping the poorly lit rim) **minus** all other regions.
+**`breech_face_mask(shape, cx, cy, r, purple, light_blue, green)`**: the breech-face impression (red) is the primer face (95% of the radius, skipping the poorly lit rim) **minus** all other regions.
 
 ### 5. Output (`main.py`)
 
-**`draw_final(...)`**: the masks are painted in the order required by the brief (red, green, purple, light blue, then the drag arrow), so later regions sit on top. They are blended 50/50 with the original image (output = 0.5 × original + 0.5 × colour) so the marks stay visible, and the original and masked images are placed side by side.
+**`draw_final(gray, red, green, purple, light_blue, center, tip)`**: the masks are painted in the order required by the brief (red, green, purple, light blue, then the drag arrow), so later regions sit on top. They are blended 50/50 with the original image (output = 0.5 × original + 0.5 × colour) so the marks stay visible, and the original and masked images are placed side by side.
 
 ## How to run
 
